@@ -1,0 +1,12 @@
+/etc/init.d/networking restart
+
+
+# static routes
+ip route add 0.0.0.0/0 via 193.201.29.254
+ip route add 50.0.0.2/31 via 50.0.0.06
+ip route add 50.0.0.0/31 via 50.0.0.4
+
+# Blocking forwarded traffic which is not ssh 
+iptables -P FORWARD DROP    
+iptables -A FORWARD -p tcp -o eth3 --dport 22 -m state --state NEW,RELATED,ESTABLISHED -j ACCEPT
+iptables -A FORWARD -p tcp -i eth3 --sport 22 -m state --state ESTABLISHED,RELATED -j ACCEPT

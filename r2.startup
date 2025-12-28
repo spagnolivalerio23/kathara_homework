@@ -1,0 +1,4 @@
+/etc/init.d/networking restart
+
+# static routes
+ip route add 0.0.0.0/0 via 50.0.0.5

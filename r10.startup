@@ -1,0 +1,15 @@
+/etc/init.d/networking restart
+
+# static routes
+ip route add 0.0.0.0/0 via 151.0.45.0
+
+# NAT
+iptables -t nat -A POSTROUTING -s 192.168.88.0/24 -o eth0 -j MASQUERADE
+
+iptables -P FORWARD DROP
+iptables -A FORWARD -s 192.168.88.0/24 -i eth1 -j ACCEPT
+iptables -A FORWARD -d 192.168.88.0/24 -o eth1 -m state --state ESTABLISHED,RELATED -j ACCEPT
+
+# allowing openvpn traffic
+iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 7070 -j DNAT --to-destination 192.168.88.100:7070
+iptables -A FORWARD -p tcp -d 192.168.88.100 --dport 7070 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT

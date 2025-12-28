@@ -1,0 +1,16 @@
+/etc/init.d/networking restart
+/etc/init.d/ssh restart
+
+useradd ubuntu -m
+echo -e '1973484\n1973484\n' | passwd ubuntu
+
+chmod 700 /etc/ssh/id_rsa.pub
+
+mkdir /home/ubuntu/.ssh
+touch /home/ubuntu/.ssh/authorized_keys
+chown ubuntu:ubuntu /home/ubuntu/.ssh
+chmod 700 /home/ubuntu/.ssh
+chown ubuntu:ubuntu /home/ubuntu/.ssh/authorized_keys
+chmod 600 /home/ubuntu/.ssh/authorized_keys
+
+cat /etc/ssh/id_rsa.pub >> /home/ubuntu/.ssh/authorized_keys

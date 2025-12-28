@@ -1,0 +1,15 @@
+/etc/init.d/networking restart
+
+# setting permission on crt and key
+chmod 700 /root/vpn/ca.crt
+chmod 700 /root/vpn/vpn_server.crt
+chmod 700 /root/vpn/vpn_server.key
+
+
+# for kathara limitations
+mkdir -p /dev/net
+mknod /dev/net/tun c 10 200
+chmod 600 /dev/net/tun
+
+# starting openvpn
+#openvpn server.conf
